@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Internship Eligibility Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<nav>
+    <div class="logo">InternReady</div>
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/blog">Blog</a></li>
+        <li><a href="/predict">Predict</a></li>
+    </ul>
+
+    
+    <div class="profile">
+    <div class="profile-icon" onclick="toggleMenu()">
+        👤
+    </div>
+
+    <div class="profile-menu" id="profileMenu">
+        {% if session.get('user') %}
+            <div class="profile-header">
+                <strong>{{ session['user'] }}</strong>
+                <small>Active User</small>
+            </div>
+            <a href="/profile">My Details</a>
+            <a href="/contact">Contact</a>
+            <a href="/logout" class="logout">Logout</a>
+        {% else %}
+            <a href="/login">Login</a>
+            <a href="/contact">Contact</a>
+        {% endif %}
+    </div>
+</div>
+</nav>
+
+<div class="content">
+    {% block content %}{% endblock %}
+</div>
+
+
+<script>
+function toggleMenu() {
+    document.getElementById("profileMenu").classList.toggle("show");
+}
+
+window.onclick = function(event) {
+    if (!event.target.closest('.profile')) {
+        document.getElementById("profileMenu").classList.remove("show");
+    }
+}
+</script>
+
+<footer>
+    <p>© 2026 Internship Eligibility Predictor | Built with Flask</p>
+</footer>
+
+</body>
+</html>

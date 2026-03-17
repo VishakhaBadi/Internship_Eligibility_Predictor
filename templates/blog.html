@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Latest Internship Blogs</h2>
+<div class="blog-container">
+
+    <div class="blog-card">
+        <img src="{{ url_for('static', filename='blog1.jpg') }}">
+        <h3>Top Internship Skills</h3>
+        <p>Learn the most demanded skills for internships in 2026.</p>
+    </div>
+
+    <div class="blog-card">
+        <img src="{{ url_for('static', filename='blog2.jpg') }}">
+        <h3>Resume Building Tips</h3>
+        <p>Create a professional ATS-friendly resume.</p>
+    </div>
+
+</div>
+{% endblock %}

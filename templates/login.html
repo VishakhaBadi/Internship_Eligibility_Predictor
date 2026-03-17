@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login | Internship Predictor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body{
+            margin:0;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                        url("{{ url_for('static', filename='internship.jpg') }}")
+                        no-repeat center center/cover;
+        }
+
+        .login-card{
+            width:350px;
+            background:white;
+            padding:40px 30px;
+            border-radius:15px;
+            box-shadow:0 15px 40px rgba(0,0,0,0.3);
+            text-align:center;
+            animation:fadeIn 0.6s ease-in-out;
+        }
+
+        .login-card h2{
+            margin-bottom:10px;
+            color:#0d6efd;
+        }
+
+        .login-card p{
+            font-size:14px;
+            color:#555;
+            margin-bottom:25px;
+        }
+
+        .input-group{
+            text-align:left;
+            margin-bottom:18px;
+        }
+
+        .input-group label{
+            font-size:14px;
+            font-weight:600;
+        }
+
+        .input-group input{
+            width:100%;
+            padding:10px;
+            margin-top:5px;
+            border-radius:8px;
+            border:1px solid #ccc;
+            outline:none;
+            transition:0.3s;
+        }
+
+        .input-group input:focus{
+            border-color:#0d6efd;
+            box-shadow:0 0 5px rgba(13,110,253,0.3);
+        }
+
+        .login-btn{
+            width:100%;
+            padding:12px;
+            background:#198754;
+            color:white;
+            border:none;
+            border-radius:8px;
+            font-size:16px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .login-btn:hover{
+            background:#157347;
+            transform:translateY(-2px);
+        }
+
+        .back-link{
+            margin-top:15px;
+            font-size:13px;
+        }
+
+        .back-link a{
+            text-decoration:none;
+            color:#0d6efd;
+        }
+
+        .back-link a:hover{
+            text-decoration:underline;
+        }
+
+        @keyframes fadeIn{
+            from{opacity:0; transform:translateY(20px);}
+            to{opacity:1; transform:translateY(0);}
+        }
+
+        @media(max-width:400px){
+            .login-card{
+                width:90%;
+                padding:30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <form method="POST" class="login-card">
+        <h2>Welcome Back 👋</h2>
+        <p>Login to access Internship Prediction</p>
+
+        <div class="input-group">
+            <label>Username</label>
+            <input type="text" name="username" placeholder="Enter your username" required>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit" class="login-btn">Login</button>
+
+        <div class="back-link">
+            <a href="/">← Back to Home</a>
+        </div>
+    </form>
+
+</body>
+</html>
